@@ -27,5 +27,5 @@
 
 ## Publishing
 
-- [!] GitHub push pending browser authentication as `bhavanakommineni17` and a private/public target-repository existence check. There is no local `.git` history to inspect or preserve.
-- [!] Docker Hub tags and PowerShell publish commands are prepared; do not push until the account and publishing visibility are confirmed.
+- [x] GitHub CLI verified as `bhavanakommineni17`; private repository created and `main` commit `321a56bc685b58609defee3a0dcfc4deff6528fe` pushed and verified.
+- [!] Docker Hub publishing is partial. Check `TASKS.md` for current per-image tags/digests, visibility, and the remaining authentication/visibility blockers.

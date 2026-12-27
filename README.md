@@ -63,7 +63,7 @@ The six Docker Hub repositories are:
 - [order-service](https://hub.docker.com/r/bhavanakommineni1708/order-service)
 - [payment-service](https://hub.docker.com/r/bhavanakommineni1708/payment-service)
 
-Each image is published with `1.0.0` and `latest` tags. Docker Hub images are private unless their owner changes visibility; authenticate with an account permitted to pull them.
+The requested tags are `1.0.0` and `latest`. Tag availability and current repository visibility are recorded in [TASKS.md](TASKS.md); confirm the required tags exist before pulling. Docker Hub access depends on each repository's visibility and the pulling account's permissions.
 
 ### Clone, build, and run from source
 
@@ -78,7 +78,7 @@ docker compose ps
 
 ### Pull and run the published images
 
-Create and edit `.env` as above, then authenticate to Docker Hub if prompted. The registry Compose override uses the pinned `1.0.0` tag by default; set `IMAGE_TAG=latest` in `.env` to select the moving tag.
+Create and edit `.env` as above, then authenticate to Docker Hub if prompted. The registry Compose override uses the pinned `1.0.0` tag by default; set `IMAGE_TAG=latest` in `.env` to select the moving tag. These commands require the selected tag to have been published for every service.
 
 ```powershell
 docker login --username bhavanakommineni1708
