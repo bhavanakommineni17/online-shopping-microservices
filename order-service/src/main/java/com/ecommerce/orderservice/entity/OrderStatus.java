@@ -1,0 +1,19 @@
+
+package com.ecommerce.orderservice.entity;
+
+public enum OrderStatus {
+
+    PENDING,
+    STOCK_RESERVATION_PENDING,
+    STOCK_RESERVATION_UNKNOWN,
+    STOCK_UNAVAILABLE,
+    PAYMENT_PENDING,
+    PAYMENT_UNKNOWN,
+    COMPENSATION_PENDING,
+    CONFIRMED,
+    PAYMENT_FAILED,
+    CANCELLED,
+    SHIPPED,
+    DELIVERED
+
+}

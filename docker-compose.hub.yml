@@ -1,0 +1,24 @@
+services:
+  discovery-server:
+    image: ${DOCKERHUB_NAMESPACE:-bhavanakommineni1708}/discovery-server:${IMAGE_TAG:-1.0.0}
+    build: null
+
+  api-gateway:
+    image: ${DOCKERHUB_NAMESPACE:-bhavanakommineni1708}/api-gateway:${IMAGE_TAG:-1.0.0}
+    build: null
+
+  product-service:
+    image: ${DOCKERHUB_NAMESPACE:-bhavanakommineni1708}/product-service:${IMAGE_TAG:-1.0.0}
+    build: null
+
+  user-service:
+    image: ${DOCKERHUB_NAMESPACE:-bhavanakommineni1708}/user-service:${IMAGE_TAG:-1.0.0}
+    build: null
+
+  order-service:
+    image: ${DOCKERHUB_NAMESPACE:-bhavanakommineni1708}/order-service:${IMAGE_TAG:-1.0.0}
+    build: null
+
+  payment-service:
+    image: ${DOCKERHUB_NAMESPACE:-bhavanakommineni1708}/payment-service:${IMAGE_TAG:-1.0.0}
+    build: null

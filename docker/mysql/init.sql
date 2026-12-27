@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS userdb;
+CREATE DATABASE IF NOT EXISTS productdb;
+CREATE DATABASE IF NOT EXISTS orderdb;
+CREATE DATABASE IF NOT EXISTS paymentdb;
+GRANT ALL PRIVILEGES ON productdb.* TO 'shopping_app'@'%';
+GRANT ALL PRIVILEGES ON orderdb.* TO 'shopping_app'@'%';
+GRANT ALL PRIVILEGES ON paymentdb.* TO 'shopping_app'@'%';
+FLUSH PRIVILEGES;

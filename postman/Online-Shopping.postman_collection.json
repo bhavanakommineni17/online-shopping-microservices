@@ -1,0 +1,63 @@
+{
+  "info": {
+    "_postman_id": "f69502da-928f-48f0-aae1-d96f6c00488e",
+    "name": "Online Shopping Microservices",
+    "description": "Gateway CRUD and checkout requests. Set testPassword to a disposable value and supply IDs created in your own test run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:18080" },
+    { "key": "userId", "value": "1" },
+    { "key": "productId", "value": "1" },
+    { "key": "orderId", "value": "1" },
+    { "key": "paymentId", "value": "1" },
+    { "key": "transactionId", "value": "TXN-REPLACE-ME" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        { "name": "List users", "request": { "method": "GET", "url": "{{baseUrl}}/api/users" } },
+        { "name": "Register user", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test-unique@example.com\",\n          \"password\": \"{{testPassword}}\",\n  \"phone\": \"0123456789\",\n  \"address\": \"Test address\"\n}" }, "url": "{{baseUrl}}/api/users" } },
+        { "name": "Get user", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/{{userId}}" } },
+        { "name": "Update user", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Test User\",\n  \"email\": \"test-unique@example.com\",\n          \"password\": \"{{testPassword}}\",\n  \"phone\": \"0123456789\",\n  \"address\": \"Updated test address\"\n}" }, "url": "{{baseUrl}}/api/users/{{userId}}" } }
+        ,{ "name": "Delete user (test record only)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/{{userId}}" } }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        { "name": "List products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+        { "name": "Get product", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+        { "name": "Create product", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Checkout Test Product\",\n  \"description\": \"Disposable test record\",\n  \"price\": 25.50,\n  \"quantity\": 8\n}" }, "url": "{{baseUrl}}/api/products" } },
+        { "name": "Update product (test record only)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Updated Checkout Test Product\",\n  \"description\": \"Disposable test record\",\n  \"price\": 25.50,\n  \"quantity\": 8\n}" }, "url": "{{baseUrl}}/api/products/{{productId}}" } },
+        { "name": "Delete product (no active reservations)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" } }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        { "name": "Checkout", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"userId\": {{userId}},\n  \"productId\": {{productId}},\n  \"quantity\": 1,\n  \"paymentMethod\": \"UPI\"\n}" }, "url": "{{baseUrl}}/api/orders/checkout" } },
+        { "name": "List orders", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders" } },
+        { "name": "Get order", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders/{{orderId}}" } },
+        { "name": "Orders by user", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders/user/{{userId}}" } },
+        { "name": "Orders by product", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders/product/{{productId}}" } },
+        { "name": "Orders by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders/status/CONFIRMED" } },
+        { "name": "Update order status", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"SHIPPED\"\n}" }, "url": "{{baseUrl}}/api/orders/{{orderId}}/status" } },
+        { "name": "Reconcile payment (query only)", "request": { "method": "POST", "url": "{{baseUrl}}/api/orders/{{orderId}}/reconcile-payment" } },
+        { "name": "Retry stock compensation", "request": { "method": "POST", "url": "{{baseUrl}}/api/orders/{{orderId}}/retry-stock-compensation" } }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "List payments", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments" } },
+        { "name": "Get payment", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/{{paymentId}}" } },
+        { "name": "Payments for order", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/order/{{orderId}}" } },
+        { "name": "Payments by status", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/status/SUCCESS" } },
+        { "name": "Payments by method", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/method/UPI" } },
+        { "name": "Get payment by transaction", "request": { "method": "GET", "url": "{{baseUrl}}/api/payments/transaction/{{transactionId}}" } }
+      ]
+    }
+  ]
+}
